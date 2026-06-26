@@ -1,0 +1,30 @@
+import { supabase } from "./supabase";
+
+export async function register(email, password) {
+  return await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: "http://localhost:5173/login?verified=true",
+    },
+  });
+}
+
+export async function login(email, password) {
+  return await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+}
+
+export async function logout() {
+  return await supabase.auth.signOut();
+}
+
+export async function getCurrentUser() {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  return user;
+}
